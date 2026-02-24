@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Challenges</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <link rel="stylesheet" href="styles1.css">
+    <!-- Optional: Font Awesome for Eye Icon -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        main {
+            width: 90%;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            padding-top: 60px;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        .modal-content {
+            margin: auto;
+            display: block;
+            max-width: 80%;
+        }
+
+        .close {
+            position: absolute;
+            top: 30px;
+            right: 35px;
+            color: #ffffff;
+            font-size: 40px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #ff0000;
+        }
+
+        .eye-icon {
+            cursor: pointer;
+            font-size: 1.2rem;
+            margin-left: 10px;
+            color: #333;
+            display: none;
+            /* Hidden initially */
+        }
+
+        .eye-icon:hover {
+            color: #007BFF;
+        }
+    </style>
+</head>
+
+<body>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+   <div style="display: flex;">
+        <div style="width: 50%;">
+            <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;">
+        <a href="https://colab.research.google.com/drive/1kmIR6QgQtt6MoTQuCQSQnINhegA87ynV?usp=sharing" target="_blank" class="button">👉🏽 Open Template</a>
+    </p>
+        </div>
+        <div style="width: 50%;">
+            <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;">
+         <a href="https://github.com/WayToSucceed-Coding/youtube_data.git" target="_blank" class="button">👉🏽 Data set</a>
+    </p>
+        </div>
+    </div>
+
+    <main>
+        <section id="activity1">
+            <h2>Advanced YouTube Data Exploration</h2>
+        
+
+                    <!-- <button class="show-answer-btn" id="show-answer-btn1">Output</button>
+                    <i class="fas fa-eye eye-icon" id="eyeIcon" title="View Image"></i>
+                    <img src="./images/Image_63.gif" class="answer-img" id="answer-img1" alt="Student selection example"
+                        style="width: 50%; display: none;">
+                -->
+            <p>
+                In this challenge, you will go beyond basic visualization and explore deeper patterns in the YouTube creator dataset using interactive charts.
+                </p>
+
+
+            <p style="font-size: 1.4rem;">
+                
+                <b style="color: blueviolet;">
+                    Task 1: Upload the Dataset
+                </b>
+                <br><b>Step 1:</b> Click the folder icon on the left sidebar of Google Colab.
+<br><b>Step 2:</b> Click the upload icon (upload to session storage).
+<br><b>Step 3:</b> Select <b>youtube_creator_data.csv</b> from your computer.
+<br><b>Step 4:</b> Click "Open" and wait for the upload to complete.
+            </p>
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Task 2: Import Required Libraries
+                </b>
+               <br><b>Step 1:</b> Import the <b> pandas</b> library and give it the nickname <b>pd</b>.
+<br><b>Step 2:</b> Import the <b>plotly.express</b> library.
+<br><b>Step 3:</b> Import the <b>plotly.figure_factory</b> module.
+<br><b>Step 4:</b> Use the <b>read_csv()</b> function from the pandas library to load youtube_creator_data.csv into a DataFrame named <b>df</b>.
+<br><b>Step 5:</b> Display the first few rows using the <b>head() </b>method.
+            <div style="justify-content: center; display: flex; "> <img width="35%" src="./images/Image_35.png" alt="">
+            </div>
+
+            </p>
+
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Task 3: Create an Engagement Efficiency Column
+                </b>
+             <br><b>Goal: </b>Measure how effectively creators generate engagement compared to their subscriber count.   
+            <br><b>Step 1:</b> Create a new column named <b>engagement_efficiency.</b>
+<br><b>Step 2:</b> Calculate this column by dividing:<br>
+<b>engagement_rate by subscriber_count</b><br>
+(This gives engagement per subscriber.)
+
+<br><b>Step 3:</b> Store the result in the <b>engagement_efficiency</b> column.
+<br><b>Step 4:</b> Display the first few rows using the <b>head()</b> method to verify the new column.
+
+            <div style="justify-content: center; display: flex; "> <img width="55%" src="./images/Image_36.png" alt="">
+            </div>
+            </p>
+
+
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Task 4: Create Experience Level Categories
+                </b>
+                <br><b>Goal:</b>  Group creators based on how many years they have been active.
+<br><b>Step 1:</b> Create an empty list called experience_levels.
+<br><b>Step 2:</b> Loop through the years_active column.
+<br><b>Step 3:</b> Use conditions:</p>
+<ul>
+    <li>≤ 2 → "New Creator"</li>
+<li>3 to 5 → "Growing Creator"</li>
+<li>Greater than 5 → "Veteran Creator"</li>
+</ul>
+<p><br><b>Step 4: </b>Append results to the list.
+<br><b>Step 5:</b> Create a new column experience_level.
+<br><b>Step 6:</b> Display the first few rows.
+
+            <div style="justify-content: center; display: flex; "> <img width="45%" src="./images/Image_37.png" alt=""></div>
+            </p>
+
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Task 5: Visualize Engagement Across Experience Levels
+                </b>
+
+<br><b>Step 1:</b> Use the <b>box() </b>function from the <b>plotly.express </b>library.
+<br><b>Step 2:</b> Set the x parameter to <b>"experience_level"</b>.
+<br><b>Step 3:</b> Set the y parameter to <b>"engagement_rate"</b>.
+<br><b>Step 5:</b> Set the <b>points </b>parameter to <b>"all"</b>.
+<br><b>Step 6:</b> Use the<b> color </b>parameter to group by<b> "experience_level"</b>.
+<br><b>Step 7:</b> Use the<b> hover_data </b>parameter to include <b>creator name, subscriber count, and content category</b>.
+<br><b>Step 8:</b> Add a meaningful <b>title</b> and axis <b>labels.</b>
+<br><b>Step 9:</b> Display the visualization using the <b>show() </b>method.
+                 <div style="justify-content: center; display: flex; "> <img width="45%" src="./images/Image_38.png" alt="">
+            </div>
+            </p>
+
+             <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Task 6: Explore Relationship Between Views and Engagement
+                </b>
+
+<br><b>Step 1:</b> Use the <b>scatter() </b>function from the <b>plotly.express </b>library.
+<br><b>Step 2:</b> Pass the DataFrame <b>df </b>as the first argument.
+<br><b>Step 3:</b> Set the x parameter to <b>"avg_views_per_video"</b>.
+<br><b>Step 4:</b> Set the y parameter to <b>"engagement_rate"</b>.
+<br><b>Step 5:</b> Use the color parameter to group by <b>"content_category"</b>.
+<br><b>Step 6:</b> Use the size parameter to represent <b>"videos_uploaded"</b>.
+<br><b>Step 7:</b> Use the <b>hover_data</b> parameter to include<b> creator name, subscriber count,</b> and<b> years active.</b>
+<br><b>Step 8:</b> Add a meaningful <b>title</b> and axis <b>labels.</b>
+<br><b>Step 9:</b> Display the visualization using the <b>show()</b> method.
+                   <div style="justify-content: center; display: flex; "> <img width="55%" src="./images/Image_39.png" alt="">
+            </div>
+            
+            </p>
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Task 7: Identify Top Performing Creators in Each Category
+                </b>
+                <b>Goal:</b> Find the best-performing creators within each content category.
+<br><b>Step 1:</b> Get a list of unique content categories.<br>
+
+Use the <b>unique() </b>method on the content_category column.<br>
+This method returns all distinct (non-repeating) values from the column.<br>
+
+Example:<br>
+df["content_category"].unique()
+
+<br><b>Step 2:</b> Loop through each category.
+<br><b>Step 3:</b> Filter data for that category.
+<br><b>Step 4:</b> Find the row with highest engagement_rate using idxmax().
+<br><b>Step 5:</b>  Store results in a list.
+<br><b>Step 6:</b>  Convert the list into a new DataFrame.
+<br><b>Step 7:</b> Use the <b>bar()</b> function from the<b> plotly.express</b> library.
+<br><b>Step 8:</b>Pass the new DataFrame as the data source.
+<br><b>Step 9:</b> Set the <b>x</b> parameter to <b>"content_category"</b>.
+<br><b>Step 10:</b> Set the <b>y </b>parameter to <b>"engagement_rate"</b>.
+<br><b>Step 11:</b> Use the <b>color</b> parameter to group by <b>"content_category"</b>
+<br><b>Step 12:</b> Use the<b> hover_data</b> parameter to include:</p>
+<ul><li>creator_name</li>
+<li>subscriber_count</li></ul>
+<p><b>Step 13:</b> Add a meaningful <b>title</b> and axis <b>labels.</b>
+<br><b>Step 14:</b> Display the visualization using the <b>show()</b> method.
+            <div style="justify-content: center; display: flex; "> <img width="50%" src="./images/Image_40.png" alt="">
+            </div>
+            
+            </p>
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                    Task 8: Interpret Your Findings
+                </b>
+<br><b>Step 1: </b>Identify which experience level has the highest engagement based on the box plot.
+<br><b>Step 2: </b>Observe whether higher views lead to higher engagement using the scatter plot.
+<br><b>Step 3: </b>Identify which content category has the top-performing creator based on engagement rate.
+<br><b>Step 4: </b>Write 2–3 insights based on your observations from the visualizations.
+
+            </p>
+
+           
+            <br><br>
+        </section>
+    </main>
+
+    <button class="goback" onclick="window.location.href='index.html'">Go Back</button>
+    <br>
+
+    <!-- Modal HTML -->
+    <div id="imageModal" class="modal">
+        <span class="close" id="closeModal">&times;</span>
+        <img class="modal-content" id="modalImage">
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Get elements safely
+            const showCodeBtn = document.getElementById('show-answer-btn2');
+            const codeImg = document.getElementById('answer-img2');
+
+            const showOutputBtn = document.getElementById('show-answer-btn1');
+            const outputImg = document.getElementById('answer-img1');
+            const eyeIcon = document.getElementById('eyeIcon');
+
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            const closeModal = document.getElementById('closeModal');
+
+            // Initialize display state
+            if (codeImg) codeImg.style.display = 'none';
+            if (outputImg) outputImg.style.display = 'none';
+            if (eyeIcon) eyeIcon.style.display = 'none';
+
+            // Show/Hide Code
+            if (showCodeBtn && codeImg) {
+                showCodeBtn.addEventListener('click', function () {
+                    if (codeImg.style.display === 'none' || codeImg.style.display === '') {
+                        codeImg.style.display = 'block';
+                        this.textContent = 'Hide Code';
+                    } else {
+                        codeImg.style.display = 'none';
+                        this.textContent = 'Show Code';
+                    }
+                });
+            }
+
+            // Show/Hide Output
+            if (showOutputBtn && outputImg && eyeIcon) {
+                showOutputBtn.addEventListener('click', function () {
+                    if (outputImg.style.display === 'none' || outputImg.style.display === '') {
+                        outputImg.style.display = 'block';
+                        eyeIcon.style.display = 'inline';
+                        this.textContent = 'Hide Output';
+                    } else {
+                        outputImg.style.display = 'none';
+                        eyeIcon.style.display = 'none';
+                        this.textContent = 'Output';
+                    }
+                });
+            }
+
+            // Eye Icon -> Show Modal
+            if (eyeIcon && modal && modalImg) {
+                eyeIcon.addEventListener('click', function () {
+                    modal.style.display = 'block';
+                    modalImg.src = './images/Image_48.gif'; // Update path if dynamic
+                });
+            }
+
+            // Close Modal Button
+            if (closeModal && modal) {
+                closeModal.addEventListener('click', function () {
+                    modal.style.display = 'none';
+                });
+            }
+
+            // Click outside modal to close
+            if (modal) {
+                window.addEventListener('click', function (e) {
+                    if (e.target === modal) {
+                        modal.style.display = 'none';
+                    }
+                });
+            }
+        });
+    </script>
+
+
+
+</body>
+
+</html>

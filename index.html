@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Python -Activities</title>
+    <link rel="icon" type="image/x-icon" href="Logo_last.png" />
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <style>
+        .output-image {
+            display: none;
+            margin-top: 20px;
+            width: 70%;
+            border: 2px solid #ccc;
+        }
+
+        #toggleBtn {
+            padding: 10px 20px;
+            font-size: 16px;
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+    </style>
+    <header class="header">
+        <img src="./logo/Logo.png" alt="Logo" class="logo" />
+        <img src="./logo/header.png" alt="Header" class="header-image" />
+    </header>
+
+    <div style="display: flex;font-size: 1.8rem;">
+        <div style="width: 50%;">
+            <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;">
+        <a href="https://colab.research.google.com/drive/1uXaF2QSUR8mPIZNmrNyTIFJnIjYq8X-D?usp=sharing" target="_blank" class="button">👉🏽 Open Template</a>
+    </p>
+        </div>
+        <div style="width: 50%;">
+            <p style="text-align: center; font-size: 1.7rem; font-weight: bold; margin-bottom: 0;">
+         <a href="https://github.com/WayToSucceed-Coding/youtube_data.git" target="_blank" class="button">👉🏽 Data set</a>
+    </p>
+        </div>
+    </div>
+
+    
+   
+    <main style="width: 90%;">
+        <section id="activity1">
+            <h2>Activity:</h2>
+            <p>
+                Now it's your turn to become a <b>YouTube Data Analyst!</b><br>
+                You will recreate the interactive visualizations built in class and explore patterns in the YouTube creator dataset.
+            </p>
+
+            <p style="font-size: 1.4rem;">
+                <b style="color: blueviolet;">
+                   Task 1: Upload the Dataset
+                </b> <br><br>
+                        <b>Step 1</b>: Click the folder icon on the left sidebar of Google Colab
+    <!-- <br><img width="45%" src="./images/Image_26.png" alt="">                        -->
+                    
+                    <br>
+                        <b>Step 2</b>: Click the upload icon ⬆️ (upload to session storage)
+                        <!-- <br><img width="35%" src="./images/Image_27.jpg" alt=""> -->
+                    
+                   <br> 
+                        <b>Step 3</b>: Select <b>youtube_creator_data.csv</b> from your computer
+                        <!-- <br><img width="60%" src="./images/Image_28.png" alt=""> -->
+                    
+                   <br> 
+                        <b>Step 4</b>: Click "Open" and wait for the upload to complete
+
+                    
+            
+            </p>
+           
+            <p>
+                <b style="color: blueviolet;">Task 2: Setup – Import Required Libraries</b>
+                <br><b>Step 1:</b> Import the <b>pandas</b> library and give it the nickname <b>pd</b>.
+<br><b>Step 2:</b> Import the <b>plotly.express</b> library.
+<br><b>Step 3:</b> Import the <b>plotly.figure_factory</b> module.
+                <div style="justify-content: center; display: flex; "> <img width="35%" src="./images/Image_28.png" alt=""></div>
+            </p>
+            <p>
+                <b style="color: blueviolet;">Task 3: Load and Preview the Dataset</b>
+                <br><b>Step 1:</b> Use the <b> read_csv()</b> file using the <b>read_csv()</b>  function from the pandas library to load <b>youtube_creator_data.csv</b> into a DataFrame named <b>df</b>.
+<br><b>Step 2:</b> Use the <b>head()</b> method to display the first few rows of the dataset.
+                <div style="justify-content: center; display: flex; "> <img width="50%" src="./images/Image_29.png" alt=""></div>
+            </p>
+            <p>
+                <b style="color: blueviolet;">Task 4: Create an Interactive Category Count Plot</b>
+                <br><b>Step 1:</b> Use the <b>histogram()</b> function from the plotly.express library.
+<br><b>Step 2:</b> Pass the DataFrame <b>df</b> as the first argument.
+<br><b>Step 3:</b> Set the x parameter to <b>"content_category"</b>.
+<br><b>Step 4:</b> Use the <b>color</b> parameter to color-code by <b>"content_category"</b>.
+<br><b>Step 5:</b>Add a meaningful <b>title</b>.
+<br><b>Step 6:</b> Use the <b>labels </b>parameter to rename the x-axis and y-axis clearly.
+<br><b>Step 7:</b> Display the visualization using the <b>show()</b> method..
+
+
+                <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_30.png" alt=""></div>
+            </p>
+            
+            <p>
+                <b style="color: blueviolet;">Task 5: Create the Engagement Rate Curve</b>
+<br><b>Step 1:</b> Use the <b> create_distplot()</b> function from the plotly.figure_factory module.
+<br><b>Step 2:</b> Pass<b> [df['engagement_rate']] </b>as the hist_data argument.
+<br><b>Step 3:</b> Set <b>group_labels</b> to <b>['Engagement Rate']</b>.
+<br><b>Step 4:</b>  Set <b>show_hist=False</b>.
+<br><b>Step 5:</b> Set <b>show_rug=False</b>.
+<br><b>Step 6:</b> Use the <b>update_layout()</b> function to:
+<ul><li>Add a meaningful<b> title</b></li>
+<li>Set the<b> xaxis_title</b> to <b>"Engagement Rate (%)"</b></li>
+<li>Set the <b>yaxis_title </b>to <b>"Distribution"</b></li>
+</ul>
+            </p>
+            <p>
+                <b>Step 7:</b> Display the visualization using the <b>show()</b> method.
+            </p>
+            <p>
+               
+                 <div style="justify-content: center; display: flex; "> <img width="60%" src="./images/Image_31.png" alt=""></div>
+            </p>
+          
+
+            <p>
+                <b style="color: blueviolet;">Task 6:  Create a Box Plot for Subscriber Distribution</b>
+                
+<br><b>Step 1:</b> Use the <b>box()</b> function from the plotly.express library.
+<br><b>Step 2:</b> Pass the DataFrame <b>df </b>as the first argument.
+<br><b>Step 3:</b> Set the x parameter to<b> "content_category"</b>
+<br><b>Step 4:</b> Set the y parameter to <b>"subscriber_count"</b>.
+<br><b>Step 5:</b>  Set the points parameter to <b>"all"</b>
+<br><b>Step 6:</b> Add a meaningful <b>title </b>and axis <b>labels</b>.
+<br><b>Step 7:</b> Add color differentiation by setting <b>color='content_category'</b>.
+<br><b>Step 8:</b>  Display the visualization using the <b>show() </b> method.
+<div style="justify-content: center; display: flex; "> <img width="70%" src="./images/Image_32.png" alt=""></div>
+            </p>
+            
+            
+            <p>
+                <b style="color: blueviolet;">Task 7:  Create a Scatter Plot – Video Length vs Engagement</b>
+<br><b>Step 1:</b> Use the <b>scatter()</b> function from the plotly.express library.
+<br><b>Step 2:</b> Pass the DataFrame <b>df </b>as the first argument.
+<br><b>Step 3:</b> Set the x parameter to<b> "avg_video_length_mins".</b>
+<br><b>Step 4:</b> Set the y parameter to <b>"engagement_rate"</b>.
+<br><b>Step 5:</b> Use the <b>color</b> parameter to group by <b>"content_category"</b>.
+<br><b>Step 6:</b>  Use the<b> size</b> parameter to represent <b>"subscriber_count"</b>.
+<br><b>Step 7:</b>  Use the <b>hover_data</b> parameter to include additional details such as <b>creator name, number of videos uploaded,</b> and <b>upload frequency</b> when hovering over points.
+<br><b>Step 7:</b> Add a meaningful <b>title</b> and axis <b>labels</b>.
+<br><b>Step 9:</b> Display the visualization using the<b> show()</b> method.
+                <div style="justify-content: center; display: flex; "> <img width="70%" src="./images/Image_33.png" alt=""></div>
+            </p>
+
+            <p>
+                <b style="color: blueviolet;">Task 8: Create a Correlation Heatmap</b>
+               <br><b>Step 1:</b>  Create a list named numerical_cols containing:</p>
+<ul><li>"subscriber_count"</li>
+<li>"avg_views_per_video"</li>
+<li>"videos_uploaded"</li>
+<li>"avg_video_length_mins"</li>
+<li>"engagement_rate"</li>
+<li>"years_active"</ul>
+<p>
+<br><b>Step 2:</b> Use the <b>corr()</b> method to calculate the correlation matrix from <b>df[numerical_cols]</b>.
+<br><b>Step 3:</b> Use the imshow() function from the <b>plotly.express</b> library.
+<br><b>Step 4:</b>  Pass the correlation matrix as the <b>data </b>argument.
+
+<br><b>Step 5:</b>   Set the x parameter to <b>"numerical_cols"</b>.
+<br><b>Step 6:</b>   Set the y parameter to <b>"numerical_cols"</b>.
+
+<br><b>Step 7:</b> Set the<b> color_continuous_scale </b>parameter to<b> "RdBu_r"</b> to apply a red-blue color scale where stronger relationships appear darker.
+<br><b>Step 8:</b>  Set the text_auto parameter to <b>".2f"</b>.
+<br><b>Step 9:</b>Add a meaningful <b>title</b>.
+<br><b>Step 10</b>: Set the<b> aspect </b>parameter to  <b>"auto"</b>.
+<br><b>Step 11:</b> Display the visualization using the <b>show()</b> method.
+                <div style="justify-content: center; display: flex; "> <img width="70%" src="./images/Image_34.png" alt=""></div>
+            </p>
+
+            
+            <br><br>
+
+        </section>
+    </main>
+
+
+
+
+    <br>
+
+    <button class="challenge-btn" onclick="window.location.href='challenges.html'">Challenges</button>
+    <br> <br>
+    <script>
+        //  const toggleBtn = document.getElementById('toggleBtn');
+        //     const outputImage = document.getElementById('outputImage');
+
+        //     toggleBtn.addEventListener('click', () => {
+        //         const isVisible = outputImage.style.display === 'block';
+        //         outputImage.style.display = isVisible ? 'none' : 'block';
+        //         toggleBtn.textContent = isVisible ? 'Show Output' : 'Hide Output';
+        //     });
+
+
+        const toggleBtn = document.getElementById('toggleBtn');
+        const images = document.querySelectorAll('.output-image');
+
+        toggleBtn.addEventListener('click', () => {
+            const isVisible = images[0].style.display === 'block';
+
+            images.forEach(img => {
+                img.style.display = isVisible ? 'none' : 'block';
+            });
+
+            toggleBtn.textContent = isVisible ? 'Show Output' : 'Hide Output';
+        });
+
+
+        document.getElementById('show-answer-btn1').addEventListener('click', function () {
+            var img1 = document.getElementById('answer-img1');
+
+            if (img1.style.display === 'none' || img1.style.display === '') {
+                img1.style.display = 'block';
+                // img3.style.display = 'block'; // Show answer-img3 as well
+                this.textContent = 'Hide Answer';
+            } else {
+                img1.style.display = 'none';
+                // img3.style.display = 'none'; // Hide answer-img3 as well
+                this.textContent = 'Show Answer';
+            }
+        });
+        // document.addEventListener('DOMContentLoaded', function () {
+        //     for (let i = 1; i <= 1; i++) {
+        //         const showAnswerBtn = document.getElementById('show-answer-btn' + i);
+        //         const img = document.getElementById('answer-img' + i);
+
+        //         // Create the container div
+        //         const container = document.createElement('div');
+        //         container.classList.add('image-container');
+        //         img.parentNode.insertBefore(container, img);
+        //         container.appendChild(img);
+
+        //         // Create the full-screen icon
+        //         const icon = document.createElement('span');
+        //         icon.classList.add('fullscreen-icon');
+        //         icon.innerHTML = '⛶';
+        //         icon.style.color = 'white'; 
+        //         icon.style.display = 'none'; // Initially hide the icon
+        //         container.appendChild(icon);
+
+        //         // Event listener to show/hide image and icon
+        //         showAnswerBtn.addEventListener('click', function() {
+        //             if (img.style.display === 'none' || img.style.display === '') {
+        //                 img.style.display = 'block';
+        //                 icon.style.display = 'block'; // Show the icon when the image is displayed
+        //                 this.textContent = 'Hide Code';
+        //             } else {
+        //                 img.style.display = 'none';
+        //                 icon.style.display = 'none'; // Hide the icon when the image is hidden
+        //                 this.textContent = 'Show Code';
+        //             }
+        //         });
+
+        //         // Add full-screen functionality
+        //         icon.addEventListener('click', function () {
+        //             openFullscreen(img.src);
+        //         });
+
+        //         img.style.display = 'none'; // Initially hide the image
+        //     }
+        // });
+
+
+        // function openFullscreen(imageSrc) {
+        //     let fullScreenWindow = window.open("");
+        //     fullScreenWindow.document.write(`<img src="${imageSrc}" style="width: 100%; height: auro;">`);
+        //     fullScreenWindow.document.body.style.margin = "0";
+        //     fullScreenWindow.document.body.style.overflow = "hidden";
+        // }
+        function openFullscreen(imageSrc) {
+            let fullScreenWindow = window.open("");
+            fullScreenWindow.document.write(`
+        <img src="${imageSrc}" style="display: block; max-width: 100%; max-height: 100vh; margin: auto;">
+    `);
+            fullScreenWindow.document.body.style.margin = "0";
+        }
+
+
+
+    </script>
+
+
+</body>
+
+</html>
